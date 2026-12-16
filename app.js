@@ -9,9 +9,12 @@
   const setText = (id, value) => { if ($(id)) $(id).textContent = value || ""; };
 
   document.title = d.site.title;
+  const cvLink = $("cv-download");
+  if (cvLink && d.site.cvFile) cvLink.href = d.site.cvFile;
   setText("hero-eyebrow", d.profile.eyebrow);
   $("hero-headline").innerHTML = d.profile.headline;
   setText("hero-name", d.profile.name);
+  setText("brand-name", d.profile.name);
   setText("hero-intro", d.profile.intro);
   $("about-copy").innerHTML = d.profile.about.map(p => `<p>${safe(p)}</p>`).join("");
   setText("profile-degree", `${d.education[0].qualification} in ${d.education[0].field}`);

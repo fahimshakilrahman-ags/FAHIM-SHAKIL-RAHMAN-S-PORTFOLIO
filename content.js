@@ -18,16 +18,16 @@
 window.PORTFOLIO = {
   site: {
     title: "Fahim Shakil Rahman | Agricultural Science",
-    publicUrl: "https://[YOUR-GITHUB-USERNAME].github.io/[YOUR-REPOSITORY]/",
+    publicUrl: "https://fahimshakilrahman-ags.github.io/fahim-rahman-portfolio/",
     cvFile: "assets/Fahim-Shakil-Rahman-CV.docx"
   },
   profile: {
     name: "Fahim Shakil Rahman",
     shortName: "Fahim Rahman",
     role: "Agricultural Science Undergraduate",
-    eyebrow: "Curious mind. Sustainable future.",
-    headline: "Growing ideas for a more <em>resilient</em> food future.",
-    intro: "I’m an Agricultural Science undergraduate at Daffodil International University, interested in sustainable and climate-smart agriculture, agricultural technology, research, and practical solutions for stronger food systems.",
+    eyebrow: "Agricultural science · Research · Sustainability.",
+    headline: "Researching for a more <em>sustainable</em> food future.",
+    intro: "I’m Fahim Shakil Rahman, an Agricultural Science undergraduate at Daffodil International University with a strong passion for research, sustainable and climate-smart agriculture, and practical solutions for stronger food systems.",
     location: "Mirpur, Dhaka, Bangladesh",
     university: "Daffodil International University",
     department: "Department of Agricultural Science",

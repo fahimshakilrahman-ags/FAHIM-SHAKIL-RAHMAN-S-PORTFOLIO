@@ -27,6 +27,9 @@ fahim-rahman-portfolio/
 
 ## Edit your information
 
+The hero section includes a **Download CV** link. Replace the file in `assets/` and update `site.cvFile` in `content.js` if you upload a newer CV. The current uploaded CV was provided as a Word document (`.docx`), so that is the downloadable format included here.
+
+
 Open **`content.js`** in Notepad, VS Code, or another text editor. This is the main editable content file.
 
 - **Personal details:** edit `profile` (name, headline, intro, study focus, location).
@@ -53,7 +56,7 @@ To add an item, copy one existing object in its array and edit the values. To re
 5. Under **Build and deployment**, choose **Deploy from a branch**.
 6. Select branch **main** and folder **/(root)**, then click **Save**.
 7. Wait for GitHub Pages to publish. The URL will usually be:
-   `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`
+   `https://fahimshakilrahman-ags.github.io/fahim-rahman-portfolio/`
 8. Copy that exact URL into `site.publicUrl` in `content.js`, save, and upload/commit the updated file. GitHub Pages will update automatically.
 
 Your repository must be public for free GitHub Pages on the standard free plan. Do not upload private documents, personal data you do not want public, or certificates containing sensitive information.
@@ -77,3 +80,16 @@ The QR code is generated in the browser from `site.publicUrl` in `content.js`; n
 - The ResearchOrbit role has no dates in the CV; its date is marked `[ADD DATES]`.
 - Your CV lists “Conference Paper 01/02/03” without titles or bibliographic information; these were not presented as named publications.
 - Review all details before publishing, especially contact details and postal address, because a public portfolio is visible to anyone.
+
+
+## Latest personalisation update
+
+- The header now displays the full name **FAHIM SHAKIL RAHMAN**.
+- The abstract geometric hero artwork has been replaced with an original anime-style agricultural researcher illustration at `assets/fahim-agriculturist-anime.png`.
+- The hero headline and introduction now emphasize research, sustainable agriculture, and the user's research interest.
+- A direct CV download link is included in the hero.
+- To replace the anime artwork later, overwrite `assets/fahim-agriculturist-anime.png` with another image using the same filename, or update the image path in `index.html`.
+
+## Editing the live website
+
+For ordinary text edits, open `content.js` and change the relevant values. For the name shown in the top navigation, edit the brand text in `index.html`. For the hero illustration, replace the image file in `assets/`. After editing, upload the changed file(s) to the same GitHub repository and commit the changes. GitHub Pages will publish the update automatically.

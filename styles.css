@@ -15,3 +15,25 @@
 @media(max-width:720px){.site-header{height:68px;padding:0 5%}.menu-toggle{display:flex;flex-direction:column;gap:5px;border:0;background:none;padding:10px}.menu-toggle span{width:23px;height:2px;background:var(--forest)}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:20px 6%;box-shadow:0 12px 20px #142d2418;flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:12px 0;font-size:13px}.nav .nav-contact{padding:12px 15px;margin-top:7px}.hero{display:block;padding:70px 7% 85px;min-height:0}.hero h1{font-size:clamp(43px,12vw,65px);letter-spacing:-3px}.hero-art{height:320px;width:100%;max-width:440px;margin:25px auto 0;transform:none}.hero-meta{margin-top:38px;flex-wrap:wrap}.scroll-cue{left:7%;bottom:20px}.ticker div{justify-content:flex-start;padding-left:20px}.section{padding:75px 7%}.about-grid{grid-template-columns:1fr;gap:35px}.profile-card{max-width:420px}.focus-row{display:block;margin-top:45px}.focus-row .tag-list{margin-top:14px}.section-heading{display:block}.section-heading>p{margin-top:15px}.education-item{grid-template-columns:1fr auto;gap:8px 15px}.edu-period{grid-column:1/-1}.education-item>div:nth-child(2){grid-column:1}.edu-result{grid-column:2;grid-row:2}.project-grid,.skills-grid,.gallery-grid{grid-template-columns:1fr 1fr}.publication-panel{grid-template-columns:1fr}.publication-panel ul{columns:1}.awards-strip>div{grid-template-columns:1fr 1fr}.language-row{display:block}.language-row>div{margin-top:15px}.timeline-item{grid-template-columns:1fr;gap:5px}.cert-grid{grid-template-columns:1fr}.video-area{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.qr-panel{grid-column:auto;justify-self:start}.contact-decoration{right:2%;top:25px}footer{flex-direction:column} }
 @media(max-width:440px){.hero-actions{gap:17px;flex-wrap:wrap}.hero h1{font-size:43px}.hero-art{height:270px}.project-grid,.skills-grid,.gallery-grid,.awards-strip>div{grid-template-columns:1fr}.project-card{min-height:190px}.art-label{right:4%}.art-stamp{left:2%}.section-title{font-size:38px}.contact-decoration{font-size:48px;letter-spacing:-4px}.hero-meta{font-size:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* PERSONAL BRAND + AGRICULTURAL RESEARCHER HERO UPDATE */
+.brand-mark{color:#8fb965;font-size:20px;letter-spacing:0}
+.brand-full-name{font-size:11px;letter-spacing:1.35px;color:var(--forest);white-space:nowrap}
+.hero-art{height:470px;position:relative;max-width:560px;width:100%;justify-self:end;overflow:visible}
+.hero-character{display:block;width:100%;height:100%;object-fit:cover;object-position:55% center;border-radius:44% 8px 8px 8px;border:1px solid #d2ed8640;box-shadow:0 24px 65px #071a123d}
+.hero-art-caption{position:absolute;left:-22px;bottom:22px;max-width:270px;padding:15px 18px;background:#142d24ed;border-left:3px solid var(--lime);color:#fff;box-shadow:0 10px 35px #071a1240}
+.hero-art-caption span{display:block;font-size:8px;letter-spacing:1.4px;color:var(--lime);margin-bottom:7px}
+.hero-art-caption strong{font:600 13px/1.45 var(--display)}
+.button-outline-light{border:1px solid #dce9d9;color:#fff;background:transparent}
+.button-outline-light:hover{background:#ffffff12}
+@media(max-width:720px){
+  .brand-full-name{font-size:10px;letter-spacing:1px}
+  .hero-art{height:330px;max-width:500px;margin:30px auto 0}
+  .hero-art-caption{left:8px;bottom:10px}
+}
+@media(max-width:440px){
+  .brand{gap:7px}.brand-full-name{font-size:9px;letter-spacing:.7px}
+  .hero-art{height:270px}
+  .hero-art-caption{max-width:220px;padding:10px 12px}
+}
