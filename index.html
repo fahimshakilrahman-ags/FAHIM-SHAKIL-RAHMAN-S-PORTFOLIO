@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d24">
+  <meta name="description" content="Fahim Shakil Rahman — Agricultural Science undergraduate, researcher, and advocate for sustainable food systems.">
+  <title>Fahim Shakil Rahman | Agricultural Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Fahim Rahman home"><span class="brand-mark">FR<span>.</span></span><span class="brand-name">FAHIM RAHMAN</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+    <nav id="primary-nav" class="nav">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#certifications">Certificates</a><a href="#gallery">Gallery</a><a class="nav-contact" href="#contact">Let’s connect <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-grain"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="pulse"></span><span id="hero-eyebrow"></span></p>
+        <h1 id="hero-headline"></h1>
+        <p class="hero-name" id="hero-name"></p>
+        <p class="hero-intro" id="hero-intro"></p>
+        <div class="hero-actions"><a class="button button-light" href="#research">Explore my work <span>↘</span></a><a class="text-link light-link" href="#contact">Get in touch <span>↗</span></a></div>
+        <div class="hero-meta"><span>AGRICULTURAL SCIENCE</span><i></i><span>DIU · DHAKA, BANGLADESH</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun-disc"></div><div class="field field-back"></div><div class="field field-mid"></div><div class="field field-front"></div>
+        <div class="plant plant-a"><b></b><i></i><i></i></div><div class="plant plant-b"><b></b><i></i><i></i></div>
+        <div class="art-label"><span>01 / 04</span><strong>ROOTED IN<br>RESEARCH.</strong></div>
+        <div class="art-stamp">GROW<br>WITH<br>PURPOSE</div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="ticker" aria-label="Areas of interest"><div id="ticker-items"></div></section>
+
+    <section class="section about-section" id="about">
+      <div class="section-kicker">01 / THE PERSON BEHIND THE PURPOSE</div>
+      <div class="about-grid">
+        <div><h2 class="section-title">A little about<br><em>what grows me.</em></h2><div id="about-copy" class="about-copy"></div></div>
+        <aside class="profile-card">
+          <div class="profile-monogram">FR<span>✳</span></div><p class="card-label">CURRENTLY PURSUING</p><h3 id="profile-degree"></h3><p id="profile-university"></p>
+          <div class="result"><strong id="profile-result"></strong><span id="profile-result-note"></span></div>
+          <div class="profile-location"><span>⌖</span><span id="profile-location"></span></div>
+        </aside>
+      </div>
+      <div class="focus-row"><span class="mini-label">AREAS I’M EXPLORING</span><div id="focus-tags" class="tag-list"></div></div>
+    </section>
+
+    <section class="section education-section" id="education">
+      <div class="section-kicker">02 / LEARNING & FOUNDATION</div><div class="section-heading"><h2 class="section-title">Built on a strong<br><em>foundation.</em></h2><p>Learning the science behind crops, soils, and the systems that feed us.</p></div>
+      <div id="education-list" class="education-list"></div>
+    </section>
+
+    <section class="section research-section" id="research">
+      <div class="section-kicker">03 / IDEAS INTO EVIDENCE</div><div class="section-heading"><h2 class="section-title">Research with<br><em>real-world roots.</em></h2><p>Exploring the intersection of agriculture, sustainability, materials, and technology.</p></div>
+      <div id="project-grid" class="project-grid"></div>
+      <div class="publication-panel"><div><span class="mini-label">MORE RESEARCH & WRITING</span><h3>Other research titles</h3></div><ul id="publication-list"></ul></div>
+      <div class="awards-strip"><span class="mini-label">SELECTED RECOGNITION</span><div id="awards-list"></div></div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <div class="section-kicker">04 / WHAT I BRING</div><div class="section-heading"><h2 class="section-title">A growing set<br>of <em>tools.</em></h2><p>Skills developed through coursework, research, student organizations, and collaborative work.</p></div>
+      <div id="skills-grid" class="skills-grid"></div>
+      <div class="language-row"><span class="mini-label">LANGUAGES</span><div id="language-list"></div></div>
+    </section>
+
+    <section class="section experience-section" id="experience">
+      <div class="section-kicker">05 / LEADERSHIP & EXPERIENCE</div><div class="section-heading"><h2 class="section-title">Learning by<br><em>showing up.</em></h2><p>Roles that have shaped how I collaborate, communicate, organize, and lead.</p></div>
+      <div id="experience-list" class="timeline"></div>
+    </section>
+
+    <section class="section cert-section" id="certifications">
+      <div class="section-kicker">06 / CONTINUOUS DEVELOPMENT</div><div class="section-heading"><h2 class="section-title">Learning that<br><em>keeps adding up.</em></h2><p>Conference participation, research recognition, leadership development, and creative learning.</p></div>
+      <div id="cert-grid" class="cert-grid"></div>
+      <p class="edit-note">Certificate scans are not included in the CV file. Add your PDF or image files in <code>assets/certificates/</code> and link them in <code>content.js</code>.</p>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-kicker">07 / BEYOND THE PAGE</div><div class="section-heading"><h2 class="section-title">Moments from<br><em>the journey.</em></h2><p>Field visits, research presentations, campus activities, and visual stories.</p></div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <div class="video-area"><div><span class="mini-label">WATCH & LISTEN</span><h3>Video showcase</h3><p>Add a YouTube video ID in the content file to embed your presentation or project video.</p></div><div id="video-grid" class="video-grid"></div></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-decoration">LET’S<br>GROW<br>TOGETHER<span>✳</span></div>
+      <div class="section-kicker">08 / START A CONVERSATION</div><div class="contact-grid"><div><h2 class="section-title">Have an idea?<br><em>Let’s talk.</em></h2><p class="contact-intro">Open to meaningful conversations, research collaboration, learning opportunities, and early-career opportunities across agriculture and agribusiness.</p><a class="button button-lime" id="email-cta" href="#">Send me an email <span>↗</span></a></div>
+      <div class="contact-details" id="contact-details"></div>
+      <aside class="qr-panel"><div class="qr-heading"><span class="mini-label">SCAN TO VISIT</span><span class="qr-icon">⌁</span></div><div id="portfolio-qr" aria-label="QR code linking to this portfolio"></div><p id="qr-caption">Your portfolio, one scan away.</p><a id="qr-download" class="text-link" href="#" download="fahim-rahman-portfolio-qr.png">Download QR image ↓</a></aside></div>
+      <div class="social-links" id="social-links"></div>
+      <footer><span>© <span id="year"></span> FAHIM SHAKIL RAHMAN</span><span>GROW WITH PURPOSE · MADE FOR THE FUTURE</span><a href="#home">BACK TO TOP ↑</a></footer>
+    </section>
+  </main>
+</body>
+</html>
