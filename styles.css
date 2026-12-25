@@ -37,3 +37,44 @@
   .hero-art{height:270px}
   .hero-art-caption{max-width:220px;padding:10px 12px}
 }
+
+
+/* Accessibility update: larger, easier-to-read typography */
+body{font-size:17px}
+.nav a{font-size:14px}
+.brand-name{font-size:12px}
+.eyebrow,.section-kicker,.mini-label{font-size:12px}
+.hero-intro,.about-copy{font-size:17px}
+.hero-name{font-size:14px}
+.button{font-size:15px}
+.text-link{font-size:14px}
+.hero-meta,.scroll-cue{font-size:11px}
+.ticker div{font-size:12px}
+.tag{font-size:13px}
+.section-heading>p{font-size:15px}
+.education-item p,.edu-period,.edu-result small{font-size:14px}
+.project-card p{font-size:15px}
+.project-tags span{font-size:12px}
+.publication-panel li{font-size:14px}
+.award-item{font-size:14px}
+.skill-card .tag{font-size:12px}
+.language{font-size:14px}
+.timeline-period,.timeline-item p,.timeline-org{font-size:14px}
+.cert-item h3{font-size:16px}
+.cert-item p{font-size:13px}
+.gallery-placeholder p,.gallery-caption span{font-size:13px}
+.gallery-caption strong{font-size:15px}
+.contact-intro,.contact-line,.video-area p{font-size:16px}
+footer{font-size:12px}
+.certificate-download{margin-top:28px;padding:24px;background:#fffdf7;border:1px solid #dfe4d8}
+.certificate-download p{margin:12px 0 0;color:#68756a;font-size:14px}
+.hero-art{border-radius:12px}
+.hero-character.profile-photo{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:12px;display:block}
+.profile-photo{box-shadow:0 18px 50px #0003}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:55px}
+  .hero-art{height:360px;max-width:420px;justify-self:center;margin-top:28px}
+  .hero-actions{flex-wrap:wrap;gap:14px}
+  .section{padding:75px 6%}
+  .nav a{font-size:15px}
+}
