@@ -18,16 +18,16 @@
 window.PORTFOLIO = {
   site: {
     title: "Fahim Shakil Rahman | Agricultural Science",
-    publicUrl: "https://fahimshakilrahman-ags.github.io/fahim-rahman-portfolio/",
+    publicUrl: "https://fahimshakilrahman-ags.github.io/FAHIM-SHAKIL-RAHMAN-S-PORTFOLIO/",
     cvFile: "assets/Fahim-Shakil-Rahman-CV.docx"
   },
   profile: {
     name: "Fahim Shakil Rahman",
     shortName: "Fahim Rahman",
-    role: "Agricultural Science Undergraduate",
-    eyebrow: "Agricultural science · Research · Sustainability.",
-    headline: "Researching for a more <em>sustainable</em> food future.",
-    intro: "I’m Fahim Shakil Rahman, an Agricultural Science undergraduate at Daffodil International University with a strong passion for research, sustainable and climate-smart agriculture, and practical solutions for stronger food systems.",
+    role: "Agricultural Science Undergraduate · Researcher · Student Leader · Entrepreneur",
+    eyebrow: "Agricultural Science · Research · Leadership · Innovation.",
+    headline: "Research, leadership &amp; innovation for a more <em>sustainable</em> future.",
+    intro: "I’m Fahim Shakil Rahman, an Agricultural Science undergraduate at Daffodil International University, interested in agricultural research, sustainable food systems, and practical innovation. Alongside academic work, I engage in student leadership, research communication, and entrepreneurship to contribute to meaningful solutions in agriculture.",
     location: "Mirpur, Dhaka, Bangladesh",
     university: "Daffodil International University",
     department: "Department of Agricultural Science",
@@ -43,16 +43,16 @@ window.PORTFOLIO = {
   contact: {
     personalEmail: "fahimshakilrahman@gmail.com",
     institutionalEmail: "252-55-024@diu.edu.bd",
-    phone: "+8801581488548",
+    phone: "",
     whatsappNumber: "8801581488548",
-    postalAddress: "House: 08, Lane: 05, Block-C, Section: 10, Mirpur, Dhaka-1216",
+    postalAddress: "Mirpur, Dhaka, Bangladesh",
     universityAddress: "Daffodil International University, Dhaka, Bangladesh",
     links: {
       facebook: "https://[YOUR-FACEBOOK-PROFILE]",
       linkedin: "https://[YOUR-LINKEDIN-PROFILE]",
       orcid: "https://orcid.org/[YOUR-ORCID-ID]",
       researchgate: "https://www.researchgate.net/profile/[YOUR-PROFILE]",
-      github: "https://github.com/[YOUR-GITHUB-USERNAME]"
+      github: "https://github.com/fahimshakilrahman-ags"
     }
   },
   education: [
