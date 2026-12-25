@@ -19,7 +19,7 @@ window.PORTFOLIO = {
   site: {
     title: "Fahim Shakil Rahman | Agricultural Science",
     publicUrl: "https://fahimshakilrahman-ags.github.io/FAHIM-SHAKIL-RAHMAN-S-PORTFOLIO/",
-    cvFile: "https://drive.google.com/uc?export=download&id=1Q9ilOVwOum0ixF4FgNWazpCUXy5Frbec"
+    cvFile: "assets/CV%20Fahim%20Shakil%20Rahman%20.pdf"
   },
   profile: {
     name: "Fahim Shakil Rahman",
