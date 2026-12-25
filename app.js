@@ -54,7 +54,7 @@
   const rows = [
     ["Personal email", `<a href="mailto:${safe(c.personalEmail)}">${safe(c.personalEmail)}</a>`],
     ["Institutional email", `<a href="mailto:${safe(c.institutionalEmail)}">${safe(c.institutionalEmail)}</a>`],
-    ["Phone", `<a href="tel:${safe(c.phone.replace(/\s/g,''))}">${safe(c.phone)}</a>`],
+    ...(c.phone ? [["Phone", `<a href="tel:${safe(c.phone.replace(/\s/g,''))}">${safe(c.phone)}</a>`]] : []),
     ["WhatsApp", `<a href="https://wa.me/${safe(c.whatsappNumber)}" target="_blank" rel="noopener">Message on WhatsApp ↗</a>`],
     ["Postal address", `<p>${safe(c.postalAddress)}</p>`],
     ["University", `<p>${safe(c.universityAddress)}</p>`]
