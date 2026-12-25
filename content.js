@@ -32,7 +32,6 @@ window.PORTFOLIO = {
     university: "Daffodil International University",
     department: "Department of Agricultural Science",
     academicResult: "3.81 / 4.00",
-    resultNote: "4-semester average",
     expectedGraduation: "2029",
     about: [
       "My academic interests span crop science, soil health, agricultural innovation, and the responsible use of technology in food systems. I enjoy exploring research questions and communicating ideas through writing, presentations, and collaborative work.",
@@ -63,7 +62,7 @@ window.PORTFOLIO = {
       detail: "Department of Agricultural Science · Dhaka, Bangladesh",
       period: "Expected 2029",
       result: "3.81 / 4.00",
-      resultLabel: "Current academic result · 4-semester average",
+      resultLabel: "Current CGPA",
       coursework: ["Agronomy", "Horticulture", "Agricultural Economics", "Rural Sociology", "Biochemistry", "Agricultural Chemistry", "Farm Power & Machinery", "Soil Science", "Weed Science", "Plant Pathology", "Genetics & Plant Breeding", "Entomology", "Crop Science", "Farm Management"]
     },
     {
