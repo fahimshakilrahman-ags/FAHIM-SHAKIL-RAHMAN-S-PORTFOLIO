@@ -94,53 +94,73 @@
     nav.classList.remove("open"); toggle.setAttribute("aria-expanded","false");
   }));
 
-  // Immersive multi-layer parallax scene. Each visual plane moves at a different depth.
+  // Site-wide pointer-responsive motion. Desktop fine pointers only.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hero = document.querySelector(".hero");
   const heroArt = document.querySelector(".hero-art");
-  const heroCharacter = document.querySelector(".hero-character");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (hero && heroArt && heroCharacter && !reduceMotion) {
-    const cards = [
-      ["✧","Living research"],
-      ["♧","Sustainable crops"],
-      ["⌁","Ideas into impact"]
-    ];
-    cards.forEach(([symbol,label],index) => {
-      const card=document.createElement("div");
-      card.className="hero-depth-card depth-card-"+["one","two","three"][index];
-      card.innerHTML="<b>"+symbol+"</b><span>"+label+"</span>";
-      heroArt.appendChild(card);
-    });
-    for(let i=0;i<24;i++){
-      const p=document.createElement("i");
-      p.className="hero-particle";
-      p.style.setProperty("--left",(3+Math.random()*94)+"%");
-      p.style.setProperty("--duration",(7+Math.random()*9)+"s");
-      p.style.setProperty("--delay",(-Math.random()*15)+"s");
-      p.style.setProperty("--drift",(Math.random()*100-50)+"px");
-      hero.appendChild(p);
-    }
-    let frame=0;
-    hero.addEventListener("pointermove",(event)=>{
-      const rect=hero.getBoundingClientRect();
-      const x=(event.clientX-rect.left)/rect.width-.5;
-      const y=(event.clientY-rect.top)/rect.height-.5;
-      if(frame) cancelAnimationFrame(frame);
-      frame=requestAnimationFrame(()=>{
-        hero.style.setProperty("--pointer-x",x.toFixed(3));
-        hero.style.setProperty("--pointer-y",y.toFixed(3));
-        const artRect=heroArt.getBoundingClientRect();
-        const ax=(event.clientX-artRect.left)/artRect.width-.5;
-        const ay=(event.clientY-artRect.top)/artRect.height-.5;
-        heroCharacter.style.setProperty("--tilt-y",(ax*15).toFixed(2)+"deg");
-        heroCharacter.style.setProperty("--tilt-x",(-ay*9).toFixed(2)+"deg");
+  const researcher = document.querySelector(".researcher-animation");
+  if (finePointer && !reduceMotion) {
+    const tiltSelector = ".project-card, .skill-card, .cert-item, .gallery-card, .profile-card, .qr-panel, .education-item, .timeline-item, .award-item";
+    const tiltItems = [...document.querySelectorAll(tiltSelector)];
+    tiltItems.forEach(item => item.classList.add("pointer-tilt"));
+    let frame = 0, lastX = 0, lastY = 0;
+    document.addEventListener("pointermove", event => {
+      lastX = event.clientX; lastY = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const x = lastX / window.innerWidth;
+        const y = lastY / window.innerHeight;
+        document.documentElement.style.setProperty("--pointer-x", (x * 100).toFixed(2) + "%");
+        document.documentElement.style.setProperty("--pointer-y", (y * 100).toFixed(2) + "%");
+        if (hero && heroArt) {
+          const rect = hero.getBoundingClientRect();
+          const hx = (lastX - rect.left) / rect.width - .5;
+          const hy = (lastY - rect.top) / rect.height - .5;
+          hero.style.setProperty("--hero-shift-x", (hx * 16).toFixed(2) + "px");
+          hero.style.setProperty("--hero-shift-y", (hy * 12).toFixed(2) + "px");
+          const ar = heroArt.getBoundingClientRect();
+          const ax = (lastX - ar.left) / ar.width - .5;
+          const ay = (lastY - ar.top) / ar.height - .5;
+          heroArt.style.setProperty("--art-rotate-y", (ax * 5).toFixed(2) + "deg");
+          heroArt.style.setProperty("--art-rotate-x", (-ay * 3).toFixed(2) + "deg");
+          if (researcher) {
+            researcher.style.setProperty("--researcher-rotate-y", (ax * 7).toFixed(2) + "deg");
+            researcher.style.setProperty("--researcher-rotate-x", (-ay * 4).toFixed(2) + "deg");
+          }
+        }
+        const hovered = document.elementFromPoint(lastX, lastY)?.closest(".pointer-tilt");
+        tiltItems.forEach(item => {
+          if (item !== hovered) {
+            item.style.setProperty("--tilt-x", "0deg");
+            item.style.setProperty("--tilt-y", "0deg");
+          }
+        });
+        if (hovered) {
+          const r = hovered.getBoundingClientRect();
+          const px = (lastX - r.left) / r.width - .5;
+          const py = (lastY - r.top) / r.height - .5;
+          hovered.style.setProperty("--tilt-x", (-py * 5).toFixed(2) + "deg");
+          hovered.style.setProperty("--tilt-y", (px * 6).toFixed(2) + "deg");
+        }
       });
+    }, {passive:true});
+    document.addEventListener("pointerleave", () => {
+      document.documentElement.style.setProperty("--pointer-x", "50%");
+      document.documentElement.style.setProperty("--pointer-y", "30%");
     });
-    hero.addEventListener("pointerleave",()=>{
-      hero.style.setProperty("--pointer-x",0);
-      hero.style.setProperty("--pointer-y",0);
-      heroCharacter.style.setProperty("--tilt-y","0deg");
-      heroCharacter.style.setProperty("--tilt-x","0deg");
+    window.addEventListener("blur", () => {
+      document.documentElement.style.setProperty("--pointer-x", "50%");
+      document.documentElement.style.setProperty("--pointer-y", "30%");
+    });
+    document.addEventListener("pointerout", event => {
+      if (!event.relatedTarget) {
+        tiltItems.forEach(item => {
+          item.style.setProperty("--tilt-x", "0deg");
+          item.style.setProperty("--tilt-y", "0deg");
+        });
+      }
     });
   }
 
