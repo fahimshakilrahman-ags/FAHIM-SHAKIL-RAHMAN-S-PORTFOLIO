@@ -305,3 +305,11 @@ footer{border-color:#ffffff25;color:#9bb49d}footer a{color:#b6f36b}
 @media(max-width:980px){.scene-controls{right:1%;top:4%}.scene-status{left:1%;top:4%;max-width:55%}}
 @media(max-width:620px){.scene-controls{top:4%;right:0;gap:5px}.scene-mode{padding:7px 9px;font-size:8px}.scene-status{top:4%;font-size:7px;padding:7px 8px}.hero-art.scene-ready .hero-character{opacity:0}}
 @media(prefers-reduced-motion:reduce){.research-scene{display:none}.hero-art.scene-ready .hero-character{opacity:1}}
+\n/* HUMAN RESEARCHER SCENE: hide the old cartoon illustration; show the rigged GLB. */
+.hero-character{display:none!important}
+.hero-art{background:radial-gradient(ellipse at 52% 48%,#42634b 0%,#203d2c 52%,#142d24 100%);border:1px solid #d2ed8640;border-radius:18px;overflow:hidden;box-shadow:0 24px 65px #071a123d}
+.research-scene{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+.hero-art-glow,.hero-scene-orbit,.hero-scene-icons{pointer-events:none}
+.scene-controls,.scene-status,.hero-art-caption{z-index:5}
+.model-credit{position:absolute;right:12px;top:10px;z-index:6;margin:0;color:#d8e6d7;font-size:8px;letter-spacing:.4px;opacity:.8}
+@media(max-width:720px){.hero-art{overflow:hidden;border-radius:14px}.model-credit{font-size:7px}}
