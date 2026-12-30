@@ -17,17 +17,17 @@
 */
 window.PORTFOLIO = {
   site: {
-    title: "Fahim Shakil Rahman | Agricultural Science",
+    title: "Fahim Shakil Rahman | Agriculturalist",
     publicUrl: "https://fahimshakilrahman-ags.github.io/FAHIM-SHAKIL-RAHMAN-S-PORTFOLIO/",
     cvFile: "assets/CV%20Fahim%20Shakil%20Rahman%20.pdf"
   },
   profile: {
     name: "Fahim Shakil Rahman",
     shortName: "Fahim Rahman",
-    role: "Agricultural Science Undergraduate · Researcher · Student Leader · Entrepreneur",
+    role: "Agriculturalist · Agricultural Science Undergraduate · Student Leader · Entrepreneur",
     eyebrow: "Agricultural Science · Research · Leadership · Innovation.",
-    headline: "Research, leadership &amp; innovation for a more <em>sustainable</em> future.",
-    intro: "I’m Fahim Shakil Rahman, an Agricultural Science undergraduate at Daffodil International University, interested in agricultural research, sustainable food systems, and practical innovation. Alongside academic work, I engage in student leadership, research communication, and entrepreneurship to contribute to meaningful solutions in agriculture.",
+    headline: "An aspiring <em>agriculturalist</em> growing through learning, leadership &amp; innovation.",
+    intro: "I’m Fahim Shakil Rahman, an Agricultural Science undergraduate at Daffodil International University, building my knowledge and experience as an agriculturalist. I’m interested in sustainable agriculture, resilient food systems, and practical innovation, while exploring research, student leadership, and entrepreneurship.",
     location: "Mirpur, Dhaka, Bangladesh",
     university: "Daffodil International University",
     department: "Department of Agricultural Science",
