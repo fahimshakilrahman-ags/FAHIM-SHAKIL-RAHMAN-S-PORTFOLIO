@@ -85,7 +85,10 @@ if(canvas&&art&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     renderer.setAnimationLoop(()=>{
       const delta=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
       if(mixer)mixer.update(delta);
-      const dest=modes[mode].x;person.position.x=THREE.MathUtils.damp(person.position.x,dest,2.2,delta);
+      const dest=modes[mode].x;
+      const travelling=Math.abs(dest-person.position.x)>.09;
+      if(modelReady){const wanted=travelling?"walk":"idle";if(activeAction!==actions[wanted])playAction(wanted,.28);}
+      person.position.x=THREE.MathUtils.damp(person.position.x,dest,2.2,delta);
       person.position.y=Math.sin(t*1.3)*.008;
       person.rotation.y=THREE.MathUtils.damp(person.rotation.y,mode==="field"?.18:mode==="lab"?-.25:0,2.2,delta);
       if(mode==="field"){plant.rotation.z=Math.sin(t*1.1)*.025;}
