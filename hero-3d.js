@@ -1,104 +1,106 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js";
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/loaders/GLTFLoader.js";
 
-const canvas=document.querySelector("#research-scene");
-const art=document.querySelector(".hero-art");
-if(canvas&&art&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  try{
-    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
-    renderer.setClearColor(0x000000,0);
-    renderer.outputColorSpace=THREE.SRGBColorSpace;
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.08;
-    const scene=new THREE.Scene();
-    const camera=new THREE.PerspectiveCamera(32,1,.1,80);
-    camera.position.set(0,2.35,7.6);
-    camera.lookAt(0,1.15,0);
-    scene.add(new THREE.HemisphereLight(0xe5f4e9,0x263426,2.1));
-    const key=new THREE.DirectionalLight(0xfff2df,3.1);key.position.set(-3,7,5);scene.add(key);
-    const rim=new THREE.PointLight(0x9bdc78,48,12);rim.position.set(2.5,4,1);scene.add(rim);
-    const fill=new THREE.PointLight(0x83c9e9,20,10);fill.position.set(-4,2,2);scene.add(fill);
-    const mat=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-    const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
-    const cylinder=(rt,rb,h,m,n=16)=>new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);
-    const sphere=(r,m,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m);o.scale.set(sx,sy,sz);return o;};
-    const green=mat(0x17452b),leaf=mat(0x4eaa43),leaf2=mat(0x8bce51),soil=mat(0x263a20);
-    const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),mat(0x0a2917));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;scene.add(floor);
-    const grid=new THREE.GridHelper(13,32,0x3e8c48,0x1d5130);grid.position.y=-.065;grid.material.transparent=true;grid.material.opacity=.2;scene.add(grid);
-    for(let row=0;row<6;row++){
-      const z=-2.6-row*.52;const bed=box(7.2,.07,.24,soil);bed.position.set(-.25,.01,z);scene.add(bed);
-      for(let i=0;i<14;i++){const x=-3.6+i*.52;const stem=cylinder(.014,.022,.25,green,7);stem.position.set(x,.17,z);scene.add(stem);for(let j=0;j<2;j++){const l=sphere(.085,j?leaf:leaf2,.6,1.5,.6);l.position.set(x+(j?-.06:.06),.23,z);l.rotation.z=j?-.5:.5;scene.add(l);}}
-    }
-    const glass=new THREE.MeshStandardMaterial({color:0x9ee9ff,transparent:true,opacity:.25,roughness:.12});
-    const frame=mat(0x75a88a,.35,.45);
-    for(let i=0;i<5;i++){const p=cylinder(.018,.018,1.75,frame,6);p.position.set(1.2+i*.7,1.6,-2.5);scene.add(p);}
-    const roof=box(3.1,.035,1.5,glass);roof.position.set(2.6,2.48,-2.5);roof.rotation.z=.12;scene.add(roof);
-    const bench=new THREE.Group();bench.position.set(2.15,0,.05);scene.add(bench);
-    const top=box(1.55,.12,.72,mat(0x805b3a));top.position.y=1.02;bench.add(top);
-    for(const x of [-.66,.66])for(const z of [-.27,.27]){const leg=box(.065,.98,.065,mat(0x24382b));leg.position.set(x,.5,z);bench.add(leg);}
-    const metal=mat(0x9eb4a2,.32,.65);
-    const base=cylinder(.2,.23,.07,metal);base.position.set(.25,1.12,0);bench.add(base);
-    const arm=cylinder(.05,.07,.48,metal);arm.position.set(.25,1.37,0);arm.rotation.z=-.28;bench.add(arm);
-    const eye=cylinder(.06,.06,.22,mat(0x17231e));eye.position.set(.16,1.59,0);eye.rotation.z=-.28;bench.add(eye);
-    const stage=box(.42,.045,.28,metal);stage.position.set(.38,1.25,0);bench.add(stage);
-    for(let i=0;i<3;i++){const vial=cylinder(.06,.06,.34,glass);vial.position.set(-.4+i*.18,1.25,.12);bench.add(vial);}
-    const plant=new THREE.Group();plant.position.set(1.45,0,1.1);scene.add(plant);
-    const pot=cylinder(.24,.31,.38,mat(0x9b6742));pot.position.y=.2;plant.add(pot);
-    const stem=cylinder(.02,.03,.85,green,9);stem.position.y=.78;plant.add(stem);
-    for(let i=0;i<7;i++){const l=sphere(.13,i%2?leaf:leaf2,.58,1.6,.55),a=i*2.4;l.position.set(Math.cos(a)*.2,.52+i*.1,Math.sin(a)*.12);l.rotation.z=Math.cos(a)*.65;plant.add(l);}
-    const flower=sphere(.1,mat(0xd4e88c),.8,.65,.8);flower.position.y=1.3;plant.add(flower);
-
-    // Real rigged human model with authored humanoid motion clips (not procedural cartoon geometry).
-    const person=new THREE.Group();person.position.set(-.75,0,.25);person.scale.setScalar(1.18);scene.add(person);
-    let mixer=null,actions={},activeAction=null,modelReady=false;
-    const loader=new GLTFLoader();
-    loader.load("https://characters.vinish.dev/h1-base-bodies/man-average.glb",gltf=>{
-      const model=gltf.scene;
-      model.rotation.y=0;
-      model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();}}});
-      person.add(model);
-      mixer=new THREE.AnimationMixer(model);
-      for(const clip of gltf.animations){const action=mixer.clipAction(clip);actions[clip.name.toLowerCase()]=action;}
-      modelReady=true;
-      playAction("idle",.25);
-      const badge=document.querySelector(".scene-status");if(badge)badge.textContent="HUMAN RESEARCHER · Rigged 3D model loaded";
-    },undefined,error=>{console.error("Human 3D model could not load",error);const badge=document.querySelector(".scene-status");if(badge)badge.textContent="3D model unavailable · Check connection";});
-    function playAction(name,fade=.3){if(!mixer)return;const next=actions[name];if(!next)return;if(activeAction&&activeAction!==next)activeAction.fadeOut(fade);next.reset().fadeIn(fade).play();activeAction=next;}
-
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.7,.012,8,100),new THREE.MeshBasicMaterial({color:0x8fe66b,transparent:true,opacity:.32}));
-    ring.position.set(0,1.9,-.7);ring.rotation.x=.2;scene.add(ring);
-    const points=[];for(let i=0;i<16;i++){const p=sphere(.022,mat(0x9de76b));p.position.set((Math.random()-.5)*5,Math.random()*3+.3,-1.4-Math.random()*2);scene.add(p);points.push(p);}
-    let mode="field",last=performance.now();
-    const status=document.querySelector("#scene-status");
-    const buttons=[...document.querySelectorAll(".scene-mode")];
-    const modes={
-      field:{label:"FIELD STUDY · Inspecting crop growth and plant health",x:-.05,action:"idle"},
-      lab:{label:"LAB ANALYSIS · Examining specimens beside laboratory equipment",x:.55,action:"idle"},
-      review:{label:"RESEARCH REVIEW · Recording observations and reviewing findings",x:-.75,action:"idle"}
-    };
-    function setMode(next){if(!modes[next])return;mode=next;buttons.forEach(b=>b.classList.toggle("active",b.dataset.scene===next));if(status)status.textContent=modes[next].label;if(modelReady)playAction(modes[next].action,.35);}
-    buttons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.scene)));
-    const resize=()=>{const w=art.clientWidth,h=art.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
-    new ResizeObserver(resize).observe(art);resize();art.classList.add("scene-ready");
-    const clock=new THREE.Clock();
-    renderer.setAnimationLoop(()=>{
-      const delta=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
-      if(mixer)mixer.update(delta);
-      const dest=modes[mode].x;
-      const travelling=Math.abs(dest-person.position.x)>.09;
-      if(modelReady){const wanted=travelling?"walk":"idle";if(activeAction!==actions[wanted])playAction(wanted,.28);}
-      person.position.x=THREE.MathUtils.damp(person.position.x,dest,2.2,delta);
-      person.position.y=Math.sin(t*1.3)*.008;
-      person.rotation.y=THREE.MathUtils.damp(person.rotation.y,mode==="field"?.18:mode==="lab"?-.25:0,2.2,delta);
-      if(mode==="field"){plant.rotation.z=Math.sin(t*1.1)*.025;}
-      if(mode==="lab"){bench.rotation.y=Math.sin(t*.35)*.008;}
-      if(mode==="review"){ring.rotation.z=t*.1;}
-      ring.rotation.y=-.25+Math.sin(t*.22)*.1;
-      points.forEach((p,i)=>p.position.y=.5+(Math.sin(t*.6+i)*.5+.5)*2.8);
-      camera.position.x=Math.sin(t*.12)*.08;camera.lookAt(0,1.2,0);
-      renderer.render(scene,camera);
-    });
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)clock.stop();else clock.start();});
-  }catch(error){console.warn("3D scene unavailable; retaining static fallback.",error);canvas.style.display="none";}
+const canvas=document.querySelector("#research-scene"),art=document.querySelector(".hero-art");
+if(!canvas||!art||window.matchMedia("(prefers-reduced-motion: reduce)").matches){}else{
+try{
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x173c2b,9,23);
+ const camera=new THREE.PerspectiveCamera(34,1,.1,70);camera.position.set(0,3.05,9.6);camera.lookAt(0,1.05,0);
+ scene.add(new THREE.HemisphereLight(0xe8f6e9,0x273b2b,2.15));
+ const key=new THREE.DirectionalLight(0xffe9c7,3.2);key.position.set(-3,7,5);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x9be27a,2.2);rim.position.set(4,4,-4);scene.add(rim);
+ const fill=new THREE.PointLight(0x83c9e9,17,12);fill.position.set(-4,2,3);scene.add(fill);
+ const mat=(c,r=.76,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ const cyl=(a,b,h,m,n=12)=>new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,n),m);
+ const sphere=(r,m,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);o.scale.set(sx,sy,sz);return o;};
+ const soil=mat(0x443a27),soilTop=mat(0x665039),green=mat(0x245632),leafMats=[mat(0x4c9a42),mat(0x78b84e),mat(0x9acb62)];
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(11,64),mat(0x193d29));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
+ const path=new THREE.Mesh(new THREE.PlaneGeometry(2.2,12),mat(0x92734c));path.rotation.x=-Math.PI/2;path.position.set(0,-.105,-1.3);scene.add(path);
+ const cropLeaves=[];
+ for(let row=0;row<5;row++){
+  const z=-3.1+row*.78,bed=box(8,.12,.52,soil);bed.position.set(0,-.01,z);scene.add(bed);
+  const top=box(8.05,.025,.49,soilTop);top.position.set(0,.058,z);scene.add(top);
+  for(let i=0;i<18;i++){
+   const x=-3.75+i*.44,plant=new THREE.Group();plant.position.set(x,.07,z);scene.add(plant);
+   const stem=cyl(.012,.022,.32,green,7);stem.position.y=.16;plant.add(stem);
+   for(let j=0;j<5;j++){const a=j*1.256,leaf=sphere(.075,leafMats[(i+j)%3],.58,1.55,.52);leaf.position.set(Math.cos(a)*.075,.13+j*.035,Math.sin(a)*.06);leaf.rotation.z=Math.cos(a)*.52;plant.add(leaf);cropLeaves.push({leaf,phase:i*.7+j});}
+   const crown=sphere(.055,leafMats[i%3],.8,1.1,.8);crown.position.y=.32;plant.add(crown);
+  }
+ }
+ // A field notebook, sample tray and collection tools make the setting read as real fieldwork.
+ const table=new THREE.Group();table.position.set(2.75,0,-.1);scene.add(table);
+ const wood=mat(0x805a38),metal=mat(0x9eb7a8,.34,.55),glass=new THREE.MeshStandardMaterial({color:0x9de8ee,transparent:true,opacity:.48,roughness:.12});
+ const tabletop=box(1.5,.1,.72,wood);tabletop.position.y=.86;table.add(tabletop);
+ for(const x of [-.62,.62])for(const z of [-.25,.25]){const leg=box(.055,.84,.055,metal);leg.position.set(x,.42,z);table.add(leg);}
+ const tray=box(.56,.045,.4,mat(0x3e6d50));tray.position.set(-.22,.95,0);table.add(tray);
+ for(let i=0;i<3;i++){const vial=cyl(.045,.05,.25,glass);vial.position.set(-.38+i*.16,1.08,.02);table.add(vial);const cap=cyl(.05,.05,.035,mat(0xd6c68c));cap.position.set(-.38+i*.16,1.22,.02);table.add(cap);}
+ const notebook=box(.38,.035,.28,mat(0xe4dfc6));notebook.position.set(.38,.94,-.08);notebook.rotation.y=-.18;table.add(notebook);
+ const pen=cyl(.012,.012,.28,mat(0x263c5b));pen.position.set(.38,.98,-.08);pen.rotation.z=1.2;table.add(pen);
+ // Field flags and subtle research markers.
+ const flags=[];
+ for(const x of [-2.65,0,2.65]){const pole=cyl(.012,.012,.78,metal,8);pole.position.set(x,.39,-2.35);scene.add(pole);const flag=box(.27,.16,.015,mat(0xc7df83));flag.position.set(x+.13,.66,-2.35);scene.add(flag);flags.push(flag);}
+ const person=new THREE.Group();person.position.set(-2.65,0,1.05);person.scale.setScalar(1.12);scene.add(person);
+ let mixer=null,actions={},active=null,ready=false,bones={};
+ function play(name,fade=.35){if(!mixer)return;const next=actions[name];if(!next)return;if(active&&active!==next)active.fadeOut(fade);next.reset().fadeIn(fade).play();active=next;}
+ function findBone(keys){let found=null;person.traverse(o=>{if(!found&&o.isBone){const n=o.name.toLowerCase().replace(/[^a-z]/g,"");if(keys.some(k=>n.includes(k)))found=o;}});return found;}
+ const badge=document.querySelector("#scene-status");
+ new GLTFLoader().load("https://characters.vinish.dev/h1-base-bodies/man-average.glb",g=>{
+  const model=g.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();}});
+  person.add(model);mixer=new THREE.AnimationMixer(model);
+  g.animations.forEach(c=>{actions[c.name.toLowerCase()]=mixer.clipAction(c);});
+  bones.spine=findBone(["spine2","spine1","spine"]);bones.head=findBone(["head"]);bones.leftArm=findBone(["leftupperarm","upperarml"]);bones.rightArm=findBone(["rightupperarm","upperarmr"]);bones.leftFore=findBone(["leftlowerarm","lowerarml"]);bones.rightFore=findBone(["rightlowerarm","lowerarmr"]);
+  ready=true;play("idle");if(badge)badge.textContent="FIELD STUDY · Researcher on the move";
+ },undefined,e=>{console.error("Researcher model load failed",e);if(badge)badge.textContent="3D model unavailable · Check network access";});
+ const modes={
+  field:{label:"FIELD RESEARCH · Walking crop rows and checking plant health",x:-2.65,z:1.05,look:0},
+  lab:{label:"SAMPLE COLLECTION · Taking specimens to the field station",x:2.05,z:.25,look:-1.15},
+  review:{label:"FIELD NOTES · Recording observations and comparing crop growth",x:.25,z:1.15,look:-.15}
+ };
+ const buttons=[...document.querySelectorAll(".scene-mode")];let chosen="field",manualUntil=0,phase=0,phaseTime=0,autoIndex=0;
+ const fieldPhases=[
+  {x:-2.65,z:1.05,label:"FIELD RESEARCH · Walking between crop plots",duration:5,pose:"walk"},
+  {x:-1.65,z:.05,label:"PLANT INSPECTION · Checking leaves and new growth",duration:6,pose:"inspect"},
+  {x:.15,z:.15,label:"CROP MONITORING · Comparing plant height and condition",duration:6,pose:"inspect"},
+  {x:2.05,z:.2,label:"SAMPLE COLLECTION · Collecting a leaf specimen",duration:7,pose:"sample"},
+  {x:-.4,z:1.1,label:"FIELD NOTES · Recording observations in the plot",duration:6,pose:"notes"}
+ ];
+ function chooseMode(m){chosen=m;manualUntil=performance.now()+15000;buttons.forEach(b=>b.classList.toggle("active",b.dataset.scene===m));if(badge)badge.textContent=modes[m].label;}
+ buttons.forEach(b=>b.addEventListener("click",()=>chooseMode(b.dataset.scene)));
+ function smoothPose(p,t){
+  const lean=p==="inspect"?.19:p==="sample"?.24:p==="notes"?.06:0;
+  if(bones.spine)bones.spine.rotation.x=THREE.MathUtils.damp(bones.spine.rotation.x,lean,5,.016);
+  if(bones.head){bones.head.rotation.x=THREE.MathUtils.damp(bones.head.rotation.x,p==="walk"?0:.18+Math.sin(t*1.4)*.035,4,.016);bones.head.rotation.y=Math.sin(t*.7)*.06;}
+  const reach=p==="sample"?.5:p==="inspect"?.26:p==="notes"?.12:0;
+  [bones.leftArm,bones.rightArm].forEach((b,i)=>{if(b){const target=reach*(i===0?1:-.65);b.rotation.z=THREE.MathUtils.damp(b.rotation.z,target,4,.016);b.rotation.x=Math.sin(t*1.2+i)*.035;}});
+  [bones.leftFore,bones.rightFore].forEach((b,i)=>{if(b)b.rotation.z=THREE.MathUtils.damp(b.rotation.z,p==="sample"?(i===0?-.42:.2):0,4,.016);});
+ }
+ const clock=new THREE.Clock();let current=fieldPhases[0],lastPose="";
+ const resize=()=>{const w=art.clientWidth,h=art.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+ const ro=new ResizeObserver(resize);ro.observe(art);resize();art.classList.add("scene-ready");
+ renderer.setAnimationLoop(()=>{
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,now=performance.now();if(mixer)mixer.update(dt);
+  if(now>manualUntil&&chosen==="field"){
+   phaseTime+=dt;if(phaseTime>current.duration){phase=(phase+1)%fieldPhases.length;current=fieldPhases[phase];phaseTime=0;if(badge)badge.textContent=current.label;}
+   const dx=current.x-person.position.x,dz=current.z-person.position.z,walking=Math.hypot(dx,dz)>.14;
+   if(ready){const action=walking?"walk":"idle";if(lastPose!==action){play(action,.3);lastPose=action;}}
+   person.position.x=THREE.MathUtils.damp(person.position.x,current.x,walking?1.8:3.2,dt);person.position.z=THREE.MathUtils.damp(person.position.z,current.z,walking?1.8:3.2,dt);
+   if(walking)person.rotation.y=THREE.MathUtils.damp(person.rotation.y,Math.atan2(dx,dz),3,dt);
+   else {person.rotation.y=THREE.MathUtils.damp(person.rotation.y,.1,2,dt);smoothPose(current.pose,t);}
+  }else{
+   const m=modes[chosen],dx=m.x-person.position.x,dz=m.z-person.position.z,walking=Math.hypot(dx,dz)>.14;
+   if(ready){const action=walking?"walk":"idle";if(lastPose!==action){play(action,.3);lastPose=action;}}
+   person.position.x=THREE.MathUtils.damp(person.position.x,m.x,2,dt);person.position.z=THREE.MathUtils.damp(person.position.z,m.z,2,dt);person.rotation.y=THREE.MathUtils.damp(person.rotation.y,m.look,2,dt);smoothPose("inspect",t);
+   if(now>manualUntil){chosen="field";phaseTime=0;current=fieldPhases[phase];}
+  }
+  person.position.y=Math.sin(t*1.8)*.008;
+  cropLeaves.forEach(o=>{o.leaf.rotation.z+=Math.sin(t*.8+o.phase)*.0007;});
+  flags.forEach((f,i)=>{f.rotation.y=Math.sin(t*1.5+i)*.12;});
+  camera.position.x=Math.sin(t*.13)*.12;camera.lookAt(.1,1.05,.05);
+  renderer.render(scene,camera);
+ });
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)clock.stop();else clock.start();});
+}catch(e){console.error("3D field scene failed",e);canvas.style.display="none";}
 }
