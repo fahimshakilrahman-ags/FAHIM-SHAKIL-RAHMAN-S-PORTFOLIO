@@ -118,9 +118,9 @@ if(canvas&&art&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     const status=document.querySelector("#scene-status");
     const modeButtons=[...document.querySelectorAll(".scene-mode")];
     const modes={
-      field:{label:"FIELD STUDY · Inspecting crop growth",pose:"inspect"},
-      lab:{label:"LAB ANALYSIS · Examining plant samples",pose:"lab"},
-      review:{label:"RESEARCH REVIEW · Recording observations",pose:"review"}
+      field:{label:"FIELD STUDY · Walking through crop plots to inspect growth",pose:"inspect",x:.05},
+      lab:{label:"LAB ANALYSIS · Moving to the bench to examine samples",pose:"lab",x:.48},
+      review:{label:"RESEARCH REVIEW · Recording observations on the field tablet",pose:"review",x:-.8}
     };
     function setMode(next){if(!modes[next])return;mode=next;modeStart=performance.now();modeButtons.forEach(b=>b.classList.toggle("active",b.dataset.scene===next));if(status)status.textContent=modes[next].label;}
     modeButtons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.scene)));
@@ -132,8 +132,12 @@ if(canvas&&art&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
       requestAnimationFrame(animate);
       const t=clock.getElapsedTime(),elapsed=(performance.now()-modeStart)/1000;
       const sway=Math.sin(t*1.4)*.025;
-      person.position.y=Math.max(0,Math.sin(t*1.2)*.035);
-      person.rotation.y=THREE.MathUtils.lerp(person.rotation.y,mode==="field"?.24:mode==="lab"?-.32:0,.025);
+      const destination=modes[mode].x;
+      const distance=destination-person.position.x;
+      const walking=Math.abs(distance)>.055;
+      person.position.x=THREE.MathUtils.damp(person.position.x,destination,walking?1.35:3.5,clock.getDelta());
+      person.position.y=walking?Math.abs(Math.sin(t*8))*.075:Math.max(0,Math.sin(t*1.2)*.025);
+      person.rotation.y=THREE.MathUtils.damp(person.rotation.y,walking?(distance>0?-.28:.28):(mode==="field"?.24:mode==="lab"?-.32:0),3,clock.getDelta());
       torso.rotation.x=THREE.MathUtils.lerp(torso.rotation.x,mode==="field"?.18:mode==="lab"?.1:-.02,.035);
       head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,mode==="field"?.22:mode==="lab"?.28:0,.035);
       head.rotation.y=Math.sin(t*.75)*.08;
@@ -144,7 +148,8 @@ if(canvas&&art&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
       if(mode==="field"){plant.rotation.z=Math.sin(t*1.5)*.035;plant.scale.y=1+Math.sin(t*2)*.012;rightArm.pivot.rotation.x=Math.sin(t*1.3)*.12;}
       if(mode==="lab"){bench.rotation.y=Math.sin(t*.4)*.018;rightArm.elbow.rotation.x=Math.sin(t*1.7)*.18;}
       if(mode==="review"){tablet.rotation.y=Math.sin(t*1.2)*.05;head.rotation.x=.08+Math.sin(t*1.6)*.05;}
-      legs[0].rotation.x=Math.sin(t*1.4)*.045;legs[1].rotation.x=-Math.sin(t*1.4)*.045;
+      const stride=walking?Math.sin(t*8)*.42:Math.sin(t*1.4)*.035;
+      legs[0].rotation.x=stride;legs[1].rotation.x=-stride;
       ring.rotation.z=t*.12;ring.rotation.y=-.25+Math.sin(t*.25)*.12;
       dataPoints.forEach((p,i)=>{p.position.y=.5+(Math.sin(t*.7+i)*.5+.5)*3.2;p.material=lime;});
       camera.position.x=Math.sin(t*.16)*.12;camera.lookAt(0,1.5,0);
