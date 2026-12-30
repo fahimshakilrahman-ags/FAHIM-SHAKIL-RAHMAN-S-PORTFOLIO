@@ -93,4 +93,21 @@
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
     nav.classList.remove("open"); toggle.setAttribute("aria-expanded","false");
   }));
+
+  // Subtle pointer-driven 3D tilt for the agricultural scientist hero artwork.
+  const heroArt = document.querySelector(".hero-art");
+  const heroCharacter = document.querySelector(".hero-character");
+  if (heroArt && heroCharacter && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroArt.addEventListener("pointermove", (event) => {
+      const rect = heroArt.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      heroCharacter.style.setProperty("--tilt-y", (x * 13 - 7).toFixed(2) + "deg");
+      heroCharacter.style.setProperty("--tilt-x", (-y * 8 + 2).toFixed(2) + "deg");
+    });
+    heroArt.addEventListener("pointerleave", () => {
+      heroCharacter.style.setProperty("--tilt-y", "-7deg");
+      heroCharacter.style.setProperty("--tilt-x", "2deg");
+    });
+  }
 })();

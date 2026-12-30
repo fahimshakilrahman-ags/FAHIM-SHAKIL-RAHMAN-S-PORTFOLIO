@@ -102,8 +102,8 @@ body{background:radial-gradient(ellipse at 80% 12%,#153d26 0,transparent 32%),va
 .hero-actions{gap:15px}.button{border-radius:30px;padding:15px 23px;gap:16px}
 .button-light,.button-lime{background:linear-gradient(135deg,#b6f36b,#78d34c);box-shadow:0 8px 28px #75c94c30}
 .button-outline-light{border:1px solid #9fdb83;color:#eaffdf;border-radius:30px}
-.hero-art{height:540px;max-width:560px;perspective:1100px;transform-style:preserve-3d;filter:drop-shadow(0 28px 55px #0008)}
-.hero-character{object-fit:contain;object-position:center bottom;border:1px solid #a9ed7445;border-radius:28px 28px 90px 28px;background:radial-gradient(ellipse at 50% 30%,#245b34,#0a2418 72%);box-shadow:0 25px 90px #0007,0 0 55px #78d34c20;transform:rotateY(-7deg) rotateX(2deg) translateZ(20px);animation:scientistFloat 6s ease-in-out infinite;transition:transform .35s ease}
+.hero-art{height:540px;max-width:560px;perspective:1100px;transform-style:preserve-3d;filter:drop-shadow(0 28px 55px #0008);animation:heroFloat 6s ease-in-out infinite}
+.hero-character{object-fit:contain;object-position:center bottom;border:1px solid #a9ed7445;border-radius:28px 28px 90px 28px;background:radial-gradient(ellipse at 50% 30%,#245b34,#0a2418 72%);box-shadow:0 25px 90px #0007,0 0 55px #78d34c20;transform:rotateY(var(--tilt-y,-7deg)) rotateX(var(--tilt-x,2deg)) translateZ(20px);animation:none;transition:transform .35s ease}
 .hero-art-caption{left:-28px;bottom:25px;border:1px solid #a6e96b45;border-left:3px solid var(--lime);border-radius:12px;background:#061a12eF;backdrop-filter:blur(14px);box-shadow:0 18px 45px #0007}
 .hero-meta{color:#b5cdb7;letter-spacing:1.2px}
 .scroll-cue{color:#b5d8b1}
@@ -149,7 +149,7 @@ body{background:radial-gradient(ellipse at 80% 12%,#153d26 0,transparent 32%),va
 .qr-panel{background:#eff7e9;border-radius:18px;box-shadow:0 20px 50px #0005}
 .social-links{border-color:#ffffff25}.social-links a{color:#d0e3d0}.social-links a:hover{color:#b6f36b}
 footer{border-color:#ffffff25;color:#9bb49d}footer a{color:#b6f36b}
-@keyframes scientistFloat{0%,100%{transform:rotateY(-7deg) rotateX(2deg) translate3d(0,0,20px)}50%{transform:rotateY(-3deg) rotateX(0deg) translate3d(0,-13px,35px)}}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @media(max-width:720px){
  .site-header{background:#061a12f2}.brand-full-name{color:#dff0dc}
  .menu-toggle span{background:#dff0dc}
