@@ -78,3 +78,87 @@ footer{font-size:12px}
   .section{padding:75px 6%}
   .nav a{font-size:15px}
 }
+
+
+/* ===== FAHIM PORTFOLIO: FOREST SCIENCE / 3D REDESIGN PREVIEW ===== */
+:root{
+ --forest:#061a12;--forest2:#0b281b;--leaf:#75c94c;--lime:#b6f36b;
+ --cream:#eef5e9;--paper:#081b13;--soil:#b18a5c;--ink:#e9f4e8;
+ --muted:#a4b8a8;--line:#254b35;
+}
+html{background:var(--paper);scroll-padding-top:88px}
+body{background:radial-gradient(ellipse at 80% 12%,#153d26 0,transparent 32%),var(--paper);color:var(--ink)}
+.site-header{background:#061a12eF;color:var(--ink);border-bottom:1px solid #75c94c35;backdrop-filter:blur(18px);box-shadow:0 8px 35px #0003}
+.brand-mark,.brand-full-name{color:#b6f36b}
+.nav a{color:#c0d1c2}.nav a:hover{color:var(--lime)}
+.nav .nav-contact{background:#163e27;border:1px solid #75c94c65;color:#eaffdf;border-radius:30px}
+.hero{min-height:760px;background:radial-gradient(ellipse at 73% 42%,#1a542d 0,transparent 34%),linear-gradient(125deg,#04140d 0%,#0a2819 56%,#0d301e 100%);padding-top:90px;padding-bottom:115px}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#a7ef6a 1px,transparent 1.5px);background-size:43px 43px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-grain{opacity:.045}.hero-content{max-width:680px}
+.eyebrow{color:#b6f36b;border:1px solid #75c94c65;border-radius:30px;padding:8px 14px;width:max-content;max-width:100%;background:#0d2b1c99}
+.hero h1{font-size:clamp(46px,6vw,78px);letter-spacing:-3.5px;text-shadow:0 12px 45px #0006}
+.hero h1 em{color:#9be85d;text-shadow:0 0 28px #8bdf4c40}
+.hero-name{color:#c4dfc7}.hero-intro{color:#d0dfd1;font-size:17px}
+.hero-actions{gap:15px}.button{border-radius:30px;padding:15px 23px;gap:16px}
+.button-light,.button-lime{background:linear-gradient(135deg,#b6f36b,#78d34c);box-shadow:0 8px 28px #75c94c30}
+.button-outline-light{border:1px solid #9fdb83;color:#eaffdf;border-radius:30px}
+.hero-art{height:540px;max-width:560px;perspective:1100px;transform-style:preserve-3d;filter:drop-shadow(0 28px 55px #0008)}
+.hero-character{object-fit:contain;object-position:center bottom;border:1px solid #a9ed7445;border-radius:28px 28px 90px 28px;background:radial-gradient(ellipse at 50% 30%,#245b34,#0a2418 72%);box-shadow:0 25px 90px #0007,0 0 55px #78d34c20;transform:rotateY(-7deg) rotateX(2deg) translateZ(20px);animation:scientistFloat 6s ease-in-out infinite;transition:transform .35s ease}
+.hero-art-caption{left:-28px;bottom:25px;border:1px solid #a6e96b45;border-left:3px solid var(--lime);border-radius:12px;background:#061a12eF;backdrop-filter:blur(14px);box-shadow:0 18px 45px #0007}
+.hero-meta{color:#b5cdb7;letter-spacing:1.2px}
+.scroll-cue{color:#b5d8b1}
+.ticker{background:#b6f36b;color:#092014;box-shadow:0 10px 35px #0003}
+.ticker span:after{color:#3c7a31}
+.section{background:#081b13;color:var(--ink);position:relative}
+.section:nth-of-type(even){background:#0a2117}
+.section-kicker{color:#a8e76c}
+.section-title{color:#f0f7ed}.section-title em{color:#9be85d}
+.about-copy,.section-heading>p{color:#b7c8b9}
+.profile-card{background:linear-gradient(145deg,#123c25,#071a12);border:1px solid #75c94c50;border-radius:22px;box-shadow:0 25px 65px #0004}
+.profile-card:after{border-color:#a7ed6c35}
+.profile-monogram{color:#b6f36b}
+.profile-card>p:not(.card-label),.profile-location,.result span{color:#c1d3c2}
+.result{border-color:#ffffff25}.result strong{color:#b6f36b}
+.focus-row{border-color:#254b35}.mini-label{color:#a8c09f}
+.tag{border:1px solid #396147;color:#d4e6d2;background:#0e2a1b}
+.education-section,.cert-section{background:#0a2117;color:var(--ink)}
+.education-list,.education-item{border-color:#294c35}
+.education-item h3{color:#e9f4e8}.education-item p{color:#b6c9b8}
+.edu-field{color:#a8e76c!important}.edu-period,.edu-result,.edu-result small{color:#b4c9b4}
+.research-section,.gallery-section{background:#071910;color:var(--ink)}
+.project-grid,.skills-grid{gap:18px}
+.project-card,.skill-card{background:linear-gradient(145deg,#102d1d,#0a2015);border:1px solid #2a5035;border-radius:18px;box-shadow:0 14px 35px #0002}
+.project-card:hover{background:linear-gradient(145deg,#174329,#0d2a1a);border-color:#75c94c;box-shadow:0 18px 42px #0005}
+.project-card h3,.skill-card h3{color:#edf7e9}.project-card p{color:#b6c9b8}
+.project-num{color:#9de565}.project-tags span{background:#1b3d28;color:#d2e6cf}
+.publication-panel{background:linear-gradient(135deg,#123c25,#071910);border:1px solid #75c94c50;border-radius:20px;box-shadow:0 20px 55px #0004}
+.publication-panel li{color:#d3e2d4}
+.award-item{background:#102a1a;border:1px solid #294d35;border-left:3px solid #9be85d;border-radius:8px;color:#d4e6d2}
+.skills-section{background:#0b2418;color:var(--ink)}
+.skill-card .tag{background:#173724;border:1px solid #254b35;color:#d4e6d2}
+.language-row{border-color:#294c35}.language{color:#d5e5d4}.language b{color:#a8e76c}
+.experience-section{background:#071910;color:var(--ink)}
+.timeline{border-color:#294c35}.timeline-item{border-color:#294c35}.timeline-item h3{color:#edf7e9}.timeline-item p{color:#b6c9b8}.timeline-org{color:#a8e76c}.timeline-period{color:#a8c09f}
+.cert-item{background:#102a1a;border:1px solid #294d35;border-radius:13px}.cert-item h3{color:#edf7e9}.cert-item p{color:#b6c9b8}.cert-item .cert-type{color:#a8e76c}
+.cert-icon{background:#1b3d28;color:#b6f36b}
+.gallery-card{background:#102a1a;border:1px solid #294d35;border-radius:15px;overflow:hidden}.gallery-caption strong{color:#edf7e9}.gallery-caption span{color:#a8e76c}
+.gallery-placeholder{background:linear-gradient(145deg,#153b25,#0b2116);color:#b6d7ad}
+.video-area{border-color:#294c35}.video-area h3{color:#edf7e9}.video-area p{color:#b6c9b8}
+.contact-section{background:radial-gradient(ellipse at 80% 20%,#17452b,transparent 35%),#04140d;border-top:1px solid #75c94c50}
+.contact-details .contact-line{border-color:#ffffff25}.contact-line span{color:#a9c5a9}.contact-line a,.contact-line p{color:#edf7e9}
+.qr-panel{background:#eff7e9;border-radius:18px;box-shadow:0 20px 50px #0005}
+.social-links{border-color:#ffffff25}.social-links a{color:#d0e3d0}.social-links a:hover{color:#b6f36b}
+footer{border-color:#ffffff25;color:#9bb49d}footer a{color:#b6f36b}
+@keyframes scientistFloat{0%,100%{transform:rotateY(-7deg) rotateX(2deg) translate3d(0,0,20px)}50%{transform:rotateY(-3deg) rotateX(0deg) translate3d(0,-13px,35px)}}
+@media(max-width:720px){
+ .site-header{background:#061a12f2}.brand-full-name{color:#dff0dc}
+ .menu-toggle span{background:#dff0dc}
+ .nav{background:#071b12;border:1px solid #294d35}
+ .nav a{color:#d4e6d2}.nav .nav-contact{background:#163e27}
+ .hero{padding-top:65px;min-height:0}
+ .hero-art{height:370px;max-width:440px;overflow:visible}
+ .hero-character{transform:none;border-radius:22px 22px 60px 22px}
+ .hero-art-caption{left:8px;bottom:10px}
+ .section{padding:75px 7%}
+}
+@media(prefers-reduced-motion:reduce){.hero-character{animation:none}}
