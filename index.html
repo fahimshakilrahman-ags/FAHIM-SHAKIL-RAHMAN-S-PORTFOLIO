@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="content.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
+  <script type="module" src="hero-3d.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,7 +49,14 @@
         <div class="hero-art-glow"></div>
         <div class="hero-scene-orbit scene-orbit-a"></div><div class="hero-scene-orbit scene-orbit-b"></div>
         <div class="hero-scene-icons" aria-hidden="true"><span>♧</span><span>⚗</span><span>⌬</span><span>✿</span></div>
+        <canvas id="research-scene" class="research-scene" aria-label="Interactive 3D agriculturalist character examining crops and research equipment"></canvas>
         <img class="hero-character" src="assets/fahim-agriculturist-anime.png" alt="Illustrated portrait of Fahim Shakil Rahman as an agriculturalist." />
+        <div class="scene-controls" aria-label="Choose an animated research activity">
+          <button type="button" class="scene-mode active" data-scene="field">Field study</button>
+          <button type="button" class="scene-mode" data-scene="lab">Lab analysis</button>
+          <button type="button" class="scene-mode" data-scene="review">Research review</button>
+        </div>
+        <p class="scene-status" id="scene-status" aria-live="polite">FIELD STUDY · Inspecting crop growth</p>
         <div class="hero-art-caption"><span>AGRICULTURE · RESEARCH · SUSTAINABILITY</span><strong>Curiosity in the field.<br>Evidence in every idea.</strong></div>
       </div>
       <div class="hero-stats">
