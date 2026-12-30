@@ -49,7 +49,20 @@ try{
  const badge=document.querySelector("#scene-status");
  new GLTFLoader().load("https://characters.vinish.dev/h1-base-bodies/man-average.glb",g=>{
   const model=g.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();}});
-  person.add(model);mixer=new THREE.AnimationMixer(model);
+  person.add(model);
+  // Distinct field-researcher styling: practical vest, sample backpack, cap and field ID.
+  const outfit=new THREE.Group();person.add(outfit);
+  const vestMat=mat(0x315b3d,.82),trimMat=mat(0xd5b85e,.58),darkMat=mat(0x27382e,.85),fabric=mat(0x4a5544,.9);
+  const vest=box(.43,.55,.24,vestMat);vest.position.set(0,1.08,.035);outfit.add(vest);
+  const frontPanel=box(.29,.48,.018,mat(0x3e7048));frontPanel.position.set(0,1.08,.164);outfit.add(frontPanel);
+  for(const x of [-.17,.17]){const strap=box(.075,.52,.045,vestMat);strap.position.set(x,1.1,.13);outfit.add(strap);const reflective=box(.08,.035,.012,trimMat);reflective.position.set(x,1.04,.158);outfit.add(reflective);}
+  for(const x of [-.105,.105]){const pocket=box(.105,.12,.025,mat(0x284b35));pocket.position.set(x,.94,.18);outfit.add(pocket);const flap=box(.11,.025,.03,trimMat);flap.position.set(x,1.005,.19);outfit.add(flap);}
+  const pack=box(.34,.42,.17,darkMat);pack.position.set(0,1.08,-.17);outfit.add(pack);
+  for(const x of [-.19,.19]){const packStrap=box(.045,.48,.045,trimMat);packStrap.position.set(x,1.1,-.005);outfit.add(packStrap);}
+  const capTop=new THREE.Mesh(new THREE.SphereGeometry(.14,18,12,0,Math.PI*2,0,Math.PI/2),mat(0x345c3e));capTop.scale.set(1,.65,1);capTop.position.set(0,1.79,.005);outfit.add(capTop);
+  const brim=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.025,24),mat(0x294a33));brim.scale.set(1,.5,.8);brim.position.set(0,1.77,.055);outfit.add(brim);
+  const idTag=box(.09,.12,.018,mat(0xe8e5d3));idTag.position.set(-.12,1.22,.17);outfit.add(idTag);
+  mixer=new THREE.AnimationMixer(model);
   g.animations.forEach(c=>{actions[c.name.toLowerCase()]=mixer.clipAction(c);});
   bones.spine=findBone(["spine2","spine1","spine"]);bones.head=findBone(["head"]);bones.leftArm=findBone(["leftupperarm","upperarml"]);bones.rightArm=findBone(["rightupperarm","upperarmr"]);bones.leftFore=findBone(["leftlowerarm","lowerarml"]);bones.rightFore=findBone(["rightlowerarm","lowerarmr"]);
   ready=true;play("idle");if(badge)badge.textContent="FIELD STUDY · Researcher on the move";
