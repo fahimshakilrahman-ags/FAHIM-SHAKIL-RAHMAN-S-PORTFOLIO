@@ -318,3 +318,12 @@ footer{border-color:#ffffff25;color:#9bb49d}footer a{color:#b6f36b}
 .model-credit{display:none}
 
 .hero-art:after{content:"3D HUMAN MODEL: VINISH.DEV · CC BY 4.0";position:absolute;right:12px;top:10px;z-index:6;color:#d8e6d7;font-size:8px;letter-spacing:.4px;opacity:.85;pointer-events:none}
+
+
+/* Animated agricultural researcher character */
+.hero-art{isolation:isolate;position:relative}
+.researcher-animation{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);height:94%;width:auto;max-width:88%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 24px #071a1260);animation:researcher-float 4.8s ease-in-out infinite;pointer-events:none}
+.hero-art-caption{z-index:4}
+@keyframes researcher-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:720px){.researcher-animation{height:92%;max-width:96%}}
+@media(prefers-reduced-motion:reduce){.researcher-animation{animation:none}}
