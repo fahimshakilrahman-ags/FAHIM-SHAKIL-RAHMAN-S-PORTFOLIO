@@ -94,20 +94,65 @@
     nav.classList.remove("open"); toggle.setAttribute("aria-expanded","false");
   }));
 
-  // Subtle pointer-driven 3D tilt for the agriculturalist hero artwork.
+  // Immersive multi-layer parallax scene. Each visual plane moves at a different depth.
+  const hero = document.querySelector(".hero");
   const heroArt = document.querySelector(".hero-art");
   const heroCharacter = document.querySelector(".hero-character");
-  if (heroArt && heroCharacter && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    heroArt.addEventListener("pointermove", (event) => {
-      const rect = heroArt.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      heroCharacter.style.setProperty("--tilt-y", (x * 13 - 7).toFixed(2) + "deg");
-      heroCharacter.style.setProperty("--tilt-x", (-y * 8 + 2).toFixed(2) + "deg");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (hero && heroArt && heroCharacter && !reduceMotion) {
+    const cards = [
+      ["✧","Living research"],
+      ["♧","Sustainable crops"],
+      ["⌁","Ideas into impact"]
+    ];
+    cards.forEach(([symbol,label],index) => {
+      const card=document.createElement("div");
+      card.className="hero-depth-card depth-card-"+["one","two","three"][index];
+      card.innerHTML="<b>"+symbol+"</b><span>"+label+"</span>";
+      heroArt.appendChild(card);
     });
-    heroArt.addEventListener("pointerleave", () => {
-      heroCharacter.style.setProperty("--tilt-y", "-7deg");
-      heroCharacter.style.setProperty("--tilt-x", "2deg");
+    for(let i=0;i<24;i++){
+      const p=document.createElement("i");
+      p.className="hero-particle";
+      p.style.setProperty("--left",(3+Math.random()*94)+"%");
+      p.style.setProperty("--duration",(7+Math.random()*9)+"s");
+      p.style.setProperty("--delay",(-Math.random()*15)+"s");
+      p.style.setProperty("--drift",(Math.random()*100-50)+"px");
+      hero.appendChild(p);
+    }
+    let frame=0;
+    hero.addEventListener("pointermove",(event)=>{
+      const rect=hero.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      if(frame) cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(()=>{
+        hero.style.setProperty("--pointer-x",x.toFixed(3));
+        hero.style.setProperty("--pointer-y",y.toFixed(3));
+        const artRect=heroArt.getBoundingClientRect();
+        const ax=(event.clientX-artRect.left)/artRect.width-.5;
+        const ay=(event.clientY-artRect.top)/artRect.height-.5;
+        heroCharacter.style.setProperty("--tilt-y",(ax*15).toFixed(2)+"deg");
+        heroCharacter.style.setProperty("--tilt-x",(-ay*9).toFixed(2)+"deg");
+      });
+    });
+    hero.addEventListener("pointerleave",()=>{
+      hero.style.setProperty("--pointer-x",0);
+      hero.style.setProperty("--pointer-y",0);
+      heroCharacter.style.setProperty("--tilt-y","0deg");
+      heroCharacter.style.setProperty("--tilt-x","0deg");
     });
   }
+
+  // Reveal content as the visitor moves through the portfolio.
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const sections=[...document.querySelectorAll("main > .section, main > .contact-section")];
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
+      });
+    },{threshold:.12});
+    sections.forEach(section=>{section.classList.add("reveal-ready");observer.observe(section);});
+  }
+
 })();
