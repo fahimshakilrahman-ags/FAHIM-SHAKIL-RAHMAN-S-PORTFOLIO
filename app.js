@@ -13,7 +13,7 @@
   if (cvLink && d.site.cvFile) cvLink.href = d.site.cvFile;
   setText("hero-eyebrow", d.profile.eyebrow);
   $("hero-headline").innerHTML = d.profile.headline;
-  setText("hero-name", d.profile.name);
+  setText("hero-name", "Agriculturalist · B.Sc. Agricultural Science Undergraduate");
   setText("brand-name", d.profile.name);
   setText("hero-intro", d.profile.intro);
   $("about-copy").innerHTML = d.profile.about.map(p => `<p>${safe(p)}</p>`).join("");
@@ -93,4 +93,86 @@
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
     nav.classList.remove("open"); toggle.setAttribute("aria-expanded","false");
   }));
+
+  // Site-wide pointer-responsive motion. Desktop fine pointers only.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.querySelector(".hero");
+  const heroArt = document.querySelector(".hero-art");
+  const researcher = document.querySelector(".researcher-animation");
+  if (finePointer && !reduceMotion) {
+    const tiltSelector = ".project-card, .skill-card, .cert-item, .gallery-card, .profile-card, .qr-panel, .education-item, .timeline-item, .award-item";
+    const tiltItems = [...document.querySelectorAll(tiltSelector)];
+    tiltItems.forEach(item => item.classList.add("pointer-tilt"));
+    let frame = 0, lastX = 0, lastY = 0;
+    document.addEventListener("pointermove", event => {
+      lastX = event.clientX; lastY = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const x = lastX / window.innerWidth;
+        const y = lastY / window.innerHeight;
+        document.documentElement.style.setProperty("--pointer-x", (x * 100).toFixed(2) + "%");
+        document.documentElement.style.setProperty("--pointer-y", (y * 100).toFixed(2) + "%");
+        if (hero && heroArt) {
+          const rect = hero.getBoundingClientRect();
+          const hx = (lastX - rect.left) / rect.width - .5;
+          const hy = (lastY - rect.top) / rect.height - .5;
+          hero.style.setProperty("--hero-shift-x", (hx * 16).toFixed(2) + "px");
+          hero.style.setProperty("--hero-shift-y", (hy * 12).toFixed(2) + "px");
+          const ar = heroArt.getBoundingClientRect();
+          const ax = (lastX - ar.left) / ar.width - .5;
+          const ay = (lastY - ar.top) / ar.height - .5;
+          heroArt.style.setProperty("--art-rotate-y", (ax * 5).toFixed(2) + "deg");
+          heroArt.style.setProperty("--art-rotate-x", (-ay * 3).toFixed(2) + "deg");
+          if (researcher) {
+            researcher.style.setProperty("--researcher-rotate-y", (ax * 7).toFixed(2) + "deg");
+            researcher.style.setProperty("--researcher-rotate-x", (-ay * 4).toFixed(2) + "deg");
+          }
+        }
+        const hovered = document.elementFromPoint(lastX, lastY)?.closest(".pointer-tilt");
+        tiltItems.forEach(item => {
+          if (item !== hovered) {
+            item.style.setProperty("--tilt-x", "0deg");
+            item.style.setProperty("--tilt-y", "0deg");
+          }
+        });
+        if (hovered) {
+          const r = hovered.getBoundingClientRect();
+          const px = (lastX - r.left) / r.width - .5;
+          const py = (lastY - r.top) / r.height - .5;
+          hovered.style.setProperty("--tilt-x", (-py * 5).toFixed(2) + "deg");
+          hovered.style.setProperty("--tilt-y", (px * 6).toFixed(2) + "deg");
+        }
+      });
+    }, {passive:true});
+    document.addEventListener("pointerleave", () => {
+      document.documentElement.style.setProperty("--pointer-x", "50%");
+      document.documentElement.style.setProperty("--pointer-y", "30%");
+    });
+    window.addEventListener("blur", () => {
+      document.documentElement.style.setProperty("--pointer-x", "50%");
+      document.documentElement.style.setProperty("--pointer-y", "30%");
+    });
+    document.addEventListener("pointerout", event => {
+      if (!event.relatedTarget) {
+        tiltItems.forEach(item => {
+          item.style.setProperty("--tilt-x", "0deg");
+          item.style.setProperty("--tilt-y", "0deg");
+        });
+      }
+    });
+  }
+
+  // Reveal content as the visitor moves through the portfolio.
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const sections=[...document.querySelectorAll("main > .section, main > .contact-section")];
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
+      });
+    },{threshold:.12});
+    sections.forEach(section=>{section.classList.add("reveal-ready");observer.observe(section);});
+  }
+
 })();
