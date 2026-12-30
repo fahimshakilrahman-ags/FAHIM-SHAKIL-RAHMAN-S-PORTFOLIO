@@ -130,14 +130,14 @@ if(canvas&&art&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     const clock=new THREE.Clock();
     function animate(){
       requestAnimationFrame(animate);
-      const t=clock.getElapsedTime(),elapsed=(performance.now()-modeStart)/1000;
+      const delta=clock.getDelta(),t=clock.elapsedTime,elapsed=(performance.now()-modeStart)/1000;
       const sway=Math.sin(t*1.4)*.025;
       const destination=modes[mode].x;
       const distance=destination-person.position.x;
       const walking=Math.abs(distance)>.055;
-      person.position.x=THREE.MathUtils.damp(person.position.x,destination,walking?1.35:3.5,clock.getDelta());
+      person.position.x=THREE.MathUtils.damp(person.position.x,destination,walking?1.35:3.5,delta);
       person.position.y=walking?Math.abs(Math.sin(t*8))*.075:Math.max(0,Math.sin(t*1.2)*.025);
-      person.rotation.y=THREE.MathUtils.damp(person.rotation.y,walking?(distance>0?-.28:.28):(mode==="field"?.24:mode==="lab"?-.32:0),3,clock.getDelta());
+      person.rotation.y=THREE.MathUtils.damp(person.rotation.y,walking?(distance>0?-.28:.28):(mode==="field"?.24:mode==="lab"?-.32:0),3,delta);
       torso.rotation.x=THREE.MathUtils.lerp(torso.rotation.x,mode==="field"?.18:mode==="lab"?.1:-.02,.035);
       head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,mode==="field"?.22:mode==="lab"?.28:0,.035);
       head.rotation.y=Math.sin(t*.75)*.08;
