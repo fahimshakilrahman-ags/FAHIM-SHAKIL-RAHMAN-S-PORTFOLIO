@@ -94,7 +94,7 @@
     nav.classList.remove("open"); toggle.setAttribute("aria-expanded","false");
   }));
 
-  // Subtle pointer-driven 3D tilt for the agricultural scientist hero artwork.
+  // Subtle pointer-driven 3D tilt for the agriculturalist hero artwork.
   const heroArt = document.querySelector(".hero-art");
   const heroCharacter = document.querySelector(".hero-character");
   if (heroArt && heroCharacter && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
